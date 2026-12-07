@@ -3321,10 +3321,10 @@ body{font-weight:500;font-size:18px;}
       <div class="rsvp-inner">
         <div class="jm-rule" aria-hidden="true"><span></span></div>
         <p class="jm-lead">Ser&aacute; un honor celebrar contigo</p>
-        <p class="jm-dl">Antes del 7 de diciembre</p>
+        <p class="jm-dl">Antes del 10 de diciembre</p>
 
         <!-- Aviso de cierre: lo muestra rsvp.js despues de la fecha limite -->
-        <p class="jm-cerrado" id="rsvp-cerrado" role="status" hidden>Las confirmaciones cerraron el 7 de diciembre</p>
+        <p class="jm-cerrado" id="rsvp-cerrado" role="status" hidden>Las confirmaciones cerraron el 10 de diciembre</p>
 
         <!-- El JS mete aqui .ms-para-lbl + .ms-para-nom -->
         <p id="rsvp-pases-note" style="display:none"></p>
@@ -3761,7 +3761,7 @@ function initScrollReveal(){
 (function(){
   var PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
   var RSVP_URL  = 'https://xv-mia-sarahi-rocha-hernandez.vercel.app';
-  var frozen    = Date.now() > Date.parse('2026-12-07T23:59:59-06:00');   /* cierra el 7 dic 23:59 Monterrey */
+  var frozen    = Date.now() > Date.parse('2026-12-10T23:59:59-06:00');   /* cierra el 10 dic 23:59 Monterrey */
   var ROSA      = '#b03d82';
 
   /* WhatsApp y Messenger cortan la URL en el primer espacio o "&".
@@ -5145,17 +5145,17 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom)) !important;}
 
 ;
 /* ===== RSVP — CIERRE POR FECHA LIMITE (autocontenido) =====
-   Despues del 7 dic 2026 23:59 hora de Monterrey (UTC-6) deshabilita botones e
-   inputs del RSVP y muestra "Las confirmaciones cerraron el 7 de diciembre".
+   Despues del 10 dic 2026 23:59 hora de Monterrey (UTC-6) deshabilita botones e
+   inputs del RSVP y muestra "Las confirmaciones cerraron el 10 de diciembre".
    No toca el bloque "RSVP — PANEL INTEGRATION": lo vigila desde fuera
    (clic bloqueado en fase de captura + MutationObserver por si el prefill
    vuelve a habilitar Si/No o crea campos nuevos). Pegar DESPUES de ese bloque. */
 (function(){
-  var LIMITE = Date.parse('2026-12-07T23:59:59-06:00');   /* = 2026-12-08T05:59:59Z */
+  var LIMITE = Date.parse('2026-12-10T23:59:59-06:00');   /* = 2026-12-11T05:59:59Z */
   var sec = document.getElementById('srsvp');
   if(!sec || isNaN(LIMITE)) return;
 
-  var MSG = 'Las confirmaciones cerraron el 7 de diciembre';
+  var MSG = 'Las confirmaciones cerraron el 10 de diciembre';
   var BTN = 'Confirmaciones cerradas';
   var cerrado = false, obs = null, pintando = false;
 
